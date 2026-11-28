@@ -5,6 +5,8 @@ import {
   confirmGeminiVideoFile,
   pollGeminiVideo,
   startGeminiVideo,
+  pollFalVideo,
+  startFalVideo,
 } from "@/lib/avatar-providers";
 
 export const runtime = "nodejs";
@@ -66,9 +68,18 @@ export async function POST(request: Request) {
   if (!parsed.ok) return NextResponse.json({ error: parsed.error }, { status: 400 });
 
   try {
-    const key = process.env.GEMINI_API_KEY?.trim() || "";
-    const started = await startGeminiVideo(parsed.value, model, key);
-    return NextResponse.json({ id: started.id, status: started.status, provider, model });
+    const key = provider === "fal"
+      ? process.env.FAL_KEY?.trim() || ""
+      : process.env.GEMINI_API_KEY?.trim() || "";
+    const started = provider === "fal"
+      ? await startFalVideo(parsed.value, model, key)
+      : await startGeminiVideo(parsed.value, model, key);
+    return NextResponse.json({
+      id: provider === "fal" ? `fal_${started.id}` : started.id,
+      status: started.status,
+      provider,
+      model,
+    });
   } catch (cause) {
     return failure(cause, "Could not start video generation.");
   }
@@ -83,7 +94,7 @@ export async function GET(request: Request) {
   const { provider, model, missing } = avatarVideoProvider();
   if (!provider) {
     return NextResponse.json(
-      { error: "Talking video needs a Gemini key. Add " + missing.join(" or ") + "." },
+      { error: "Talking video needs a provider key. Add " + missing.join(" or ") + "." },
       { status: 503 },
     );
   }
@@ -95,6 +106,17 @@ export async function GET(request: Request) {
   }
 
   try {
+    if (id.startsWith("fal_")) {
+      if (provider !== "fal") {
+        return NextResponse.json({ error: "This job was created with fal.ai. Set AVATAR_VIDEO_PROVIDER=fal and redeploy before polling." }, { status: 409 });
+      }
+      const falId = id.slice(4);
+      const falResult = await pollFalVideo(falId, model, process.env.FAL_KEY?.trim() || "");
+      if (falResult.status === "failed") return NextResponse.json({ status: "failed", error: falResult.error });
+      if (falResult.status === "processing") return NextResponse.json({ status: "processing" });
+      return NextResponse.json({ status: "completed", downloadUrl: falResult.videoUrl });
+    }
+
     const key = process.env.GEMINI_API_KEY?.trim() || "";
     const polled = await pollGeminiVideo(id, model, key);
 
