@@ -348,8 +348,8 @@ export async function startFalVideo(
     "Create a realistic talking-head video from the supplied reference photo.",
     "Keep the person's face, hair, clothing and background consistent.",
     "The person faces the camera and speaks these exact words with natural expressions and synchronized speech:",
-    `<S>${request.script}<E>.`,
-    "Use natural conversational pronunciation. Do not add subtitles, captions or logos.",
+    `<S>${request.script}<E>.<AUDCAP>Clear natural conversational adult voice, close-mic studio sound, no music or sound effects.<ENDAUDCAP>`,
+    "Do not add subtitles, captions or logos.",
   ].join(" ");
 
   const response = await fetch(`${FAL_QUEUE_BASE}/${model}`, {
