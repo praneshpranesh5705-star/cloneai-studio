@@ -322,3 +322,95 @@ export async function downloadGeminiVideo(fileId: string, key: string): Promise<
   }
   return response;
 }
+
+
+/* -------------------------------------------------------------------------- */
+/* fal.ai Ovi image-to-video                                                   */
+/* -------------------------------------------------------------------------- */
+
+const FAL_QUEUE_BASE = "https://queue.fal.run";
+
+function falErrorMessage(body: unknown): string {
+  if (!body || typeof body !== "object") return "";
+  const record = body as Record<string, unknown>;
+  if (typeof record.detail === "string") return record.detail;
+  if (typeof record.message === "string") return record.message;
+  return "";
+}
+
+/** Submit a talking-photo job. fal accepts a base64 data URI for image_url. */
+export async function startFalVideo(
+  request: VideoRequest,
+  model: string,
+  key: string,
+): Promise<StartedVideo> {
+  const prompt = [
+    "Create a realistic talking-head video from the supplied reference photo.",
+    "Keep the person's face, hair, clothing and background consistent.",
+    "The person faces the camera and speaks these exact words with natural expressions and synchronized speech:",
+    `<S>${request.script}<E>.`,
+    "Use natural conversational pronunciation. Do not add subtitles, captions or logos.",
+  ].join(" ");
+
+  const response = await fetch(`${FAL_QUEUE_BASE}/${model}`, {
+    method: "POST",
+    headers: { Authorization: `Key ${key}`, "Content-Type": "application/json" },
+    body: JSON.stringify({
+      prompt,
+      image_url: `data:${request.mimeType};base64,${request.image}`,
+      num_inference_steps: 30,
+      negative_prompt: "jitter, bad hands, blur, distortion, subtitles, watermark",
+      audio_negative_prompt: "robotic, muffled, echo, distorted",
+    }),
+    signal: AbortSignal.timeout(55000),
+  });
+  const body = (await response.json().catch(() => ({}))) as Record<string, unknown>;
+  if (!response.ok) {
+    const detail = falErrorMessage(body);
+    const error = new Error(
+      response.status === 401 || response.status === 403
+        ? "fal.ai rejected FAL_KEY. Check it in Vercel Environment Variables."
+        : response.status === 402
+          ? "fal.ai account has insufficient balance or quota. Check fal.ai billing."
+          : detail || `fal.ai could not start the video job (HTTP ${response.status}).`,
+    ) as Error & { status?: number };
+    error.status = response.status === 429 ? 429 : 502;
+    throw error;
+  }
+  const id = typeof body.request_id === "string" ? body.request_id : "";
+  if (!id) throw new Error("fal.ai accepted the request but returned no job ID.");
+  return { id, status: "IN_QUEUE" };
+}
+
+export async function pollFalVideo(
+  id: string,
+  model: string,
+  key: string,
+): Promise<VideoStatus | { status: "completed"; videoUrl: string }> {
+  const base = `${FAL_QUEUE_BASE}/${model}/requests/${encodeURIComponent(id)}`;
+  const statusResponse = await fetch(`${base}/status`, {
+    headers: { Authorization: `Key ${key}` },
+    cache: "no-store",
+    signal: AbortSignal.timeout(20000),
+  });
+  const statusBody = (await statusResponse.json().catch(() => ({}))) as Record<string, unknown>;
+  if (!statusResponse.ok) throw new Error(falErrorMessage(statusBody) || "Could not check fal.ai video status.");
+  const state = String(statusBody.status || "");
+  if (state === "IN_QUEUE" || state === "IN_PROGRESS") return { status: "processing" };
+  if (state !== "COMPLETED") {
+    return { status: "failed", error: falErrorMessage(statusBody) || "fal.ai could not complete this video." };
+  }
+
+  const resultResponse = await fetch(base, {
+    headers: { Authorization: `Key ${key}` },
+    cache: "no-store",
+    signal: AbortSignal.timeout(25000),
+  });
+  const resultBody = (await resultResponse.json().catch(() => ({}))) as { video?: { url?: string } };
+  if (!resultResponse.ok) throw new Error("fal.ai completed the job but its result could not be retrieved.");
+  const videoUrl = resultBody.video?.url || "";
+  if (!/^https:\/\//i.test(videoUrl)) {
+    return { status: "failed", error: "fal.ai finished but returned no downloadable video URL." };
+  }
+  return { status: "completed", videoUrl };
+}
