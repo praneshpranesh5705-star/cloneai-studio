@@ -457,8 +457,7 @@ export default function AvatarStudio({ capabilities }: { capabilities: AvatarCap
 
         <p className="avatar-disclaimer">
           Use only photos of yourself or people who have explicitly agreed to this use. Do not
-          create deceptive impersonations. Uploaded photos are sent to the configured AI provider
-          for generation and are not stored by this app.
+          create deceptive impersonations. Uploaded photos are sent to the configured AI provider for generation. The app does not save them, but providers may retain request media under their own policies.
         </p>
       </section>
 
