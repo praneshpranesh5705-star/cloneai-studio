@@ -53,17 +53,26 @@ export async function POST(request: Request) {
         ? process.env.GEMINI_API_KEY?.trim() || ""
         : process.env.OPENAI_API_KEY?.trim() || "";
 
-    const result =
-      provider === "gemini"
-        ? await generateGeminiImage(parsed.value, model, key)
-        : await generateOpenAIImage(parsed.value, model, key);
-
-    return NextResponse.json({
-      image: result.image,
-      mimeType: result.mimeType,
-      provider,
-      model,
-    });
+    try {
+      const result =
+        provider === "gemini"
+          ? await generateGeminiImage(parsed.value, model, key)
+          : await generateOpenAIImage(parsed.value, model, key);
+      return NextResponse.json({ image: result.image, mimeType: result.mimeType, provider, model });
+    } catch (primaryError) {
+      // Retry with OpenAI when Gemini is unavailable and an OpenAI key is configured.
+      const fallbackKey = provider === "gemini" ? process.env.OPENAI_API_KEY?.trim() || "" : "";
+      if (!fallbackKey) throw primaryError;
+      const fallbackModel = process.env.AVATAR_OPENAI_IMAGE_MODEL?.trim() || "gpt-image-1";
+      const result = await generateOpenAIImage(parsed.value, fallbackModel, fallbackKey);
+      return NextResponse.json({
+        image: result.image,
+        mimeType: result.mimeType,
+        provider: "openai",
+        model: fallbackModel,
+        fallback: true,
+      });
+    }
   } catch (cause) {
     const error = cause as Error & { status?: number };
     const message =
