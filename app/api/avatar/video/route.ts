@@ -48,7 +48,7 @@ export async function POST(request: Request) {
     return NextResponse.json(
       {
         error:
-          "Talking video needs a Gemini key. Add " +
+          "Talking video needs a provider key. Add " +
           missing.join(" or ") +
           " in Vercel \u2192 Settings \u2192 Environment Variables, then redeploy.",
         missing,
