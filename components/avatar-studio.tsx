@@ -490,7 +490,7 @@ export default function AvatarStudio({ capabilities }: { capabilities: AvatarCap
           </>
         )}
         <br />
-        Provider pricing varies by model and output length. Check the selected provider's pricing before generating. Your API keys stay on the server and are never sent to the browser.
+        Provider pricing varies by model and output length. Check the selected provider&apos;s pricing before generating. Your API keys stay on the server and are never sent to the browser.
       </section>
     </div>
   );
