@@ -386,7 +386,7 @@ export async function pollFalVideo(
   id: string,
   model: string,
   key: string,
-): Promise<VideoStatus | { status: "completed"; videoUrl: string }> {
+): Promise<{ status: "processing" } | { status: "failed"; error: string } | { status: "completed"; videoUrl: string }> {
   const base = `${FAL_QUEUE_BASE}/${model}/requests/${encodeURIComponent(id)}`;
   const statusResponse = await fetch(`${base}/status`, {
     headers: { Authorization: `Key ${key}` },
