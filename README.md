@@ -24,8 +24,8 @@ This repository used to be a UI mockup: every nav button showed a "coming soon" 
 | Demo mode when no API key is set | ✅ Working |
 | Voice Studio text-to-speech | 🟡 Implemented — requires a funded OpenAI API account and `OPENAI_API_KEY` |
 | Website Builder — generate, preview, revise, save, publish | ✅ Working — needs any one model key |
-| Avatar Studio — avatar image | ✅ Working — needs `GEMINI_API_KEY` or `OPENAI_API_KEY` |
-| Avatar Studio — talking video | 🟡 Implemented — needs `GEMINI_API_KEY` with paid-tier access |
+| Avatar Studio — avatar image | ✅ Gemini with automatic OpenAI fallback — needs `GEMINI_API_KEY` and optionally `OPENAI_API_KEY` |
+| Avatar Studio — talking video | 🟡 Gemini Omni or fal.ai Ovi — needs `GEMINI_API_KEY` or `FAL_KEY` |
 | Billing / subscriptions | ⛔ Not built — usage is logged, not charged |
 
 Website Builder and Avatar Studio are both implemented; see [Website Builder](#website-builder) and [Avatar Studio](#avatar-studio) below.
@@ -129,7 +129,7 @@ app/
     website-builder/route.ts    Generate a page from a brief (any provider)
     website-builder/save/       Save a draft, or publish it for public reading
     avatar/image/               Generate an avatar portrait (Gemini or OpenAI)
-    avatar/video/               Start + poll a talking-avatar video job (Gemini Omni)
+    avatar/video/               Start + poll a talking-avatar video job (Gemini Omni or fal.ai Ovi)
     avatar/video/download/      Stream the finished MP4
     agents/route.ts             List + create
     agents/[id]/route.ts        Get + update + delete
@@ -263,11 +263,11 @@ Open **Studios → Avatar Studio** (`/studios/avatar`). Two tabs:
 | Capability | Providers | Default model | Override |
 |---|---|---|---|
 | Avatar image | Gemini, OpenAI | `gemini-nano-banana-2.1` / `gpt-image-2.5-sunburst` | `AVATAR_IMAGE_MODEL` |
-| Talking video | Gemini only | `gemini-omni-1.2-flash` | `AVATAR_VIDEO_MODEL` |
+| Talking video | Gemini Omni or fal.ai Ovi | `gemini-omni-1.2-flash` / `fal-ai/ovi/image-to-video` | `AVATAR_VIDEO_PROVIDER`, `AVATAR_VIDEO_MODEL`, `FAL_VIDEO_MODEL` |
 
-Gemini is preferred for images when both keys are present, because it takes an explicit aspect ratio. Set `AVATAR_IMAGE_PROVIDER=openai` to force the other. Forcing a provider whose key is missing falls back to the one that is configured rather than failing.
+Gemini is preferred for images when both keys are present. If Gemini fails and `OPENAI_API_KEY` is configured, Avatar Studio automatically retries the image with OpenAI. Set `AVATAR_IMAGE_PROVIDER=openai` to force OpenAI. For talking video, Gemini is preferred by default; set `AVATAR_VIDEO_PROVIDER=fal` to use fal.ai Ovi.
 
-**Why video is Gemini-only.** OpenAI's Sora 2 models and the entire `/v1/videos` API were shut down on 2026-09-24, so there is no OpenAI video endpoint left to call. Offering a button that could not work would be worse than saying so.
+**Video provider notes.** fal.ai Ovi accepts an image and a text prompt and can generate video with audio. Jobs are handled through fal's server-side queue API. Review fal.ai's media retention and privacy controls before sending personal photos.
 
 ### What the panel tells you
 
@@ -280,7 +280,7 @@ Failures are reported in the panel, never as a crash: a rejected key, an account
 
 ### Cost
 
-Images are roughly **$0.03–$0.05** each. Video is billed per second of output: a 5-second 720p clip is about **$0.35** on Gemini Omni 1.2 Flash. Talking video has no free tier — it needs paid-tier Gemini access. Set a hard spend limit in the provider console before using it.
+Images are roughly **$0.03–$0.05** each. Video is billed per second of output: a 5-second 720p clip is about **$0.35** on Gemini Omni 1.2 Flash. Talking video is a paid API feature on both providers. Check current model pricing and set a spending limit in the provider console before using it.
 
 ### Limits
 
