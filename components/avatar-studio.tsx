@@ -481,18 +481,17 @@ export default function AvatarStudio({ capabilities }: { capabilities: AvatarCap
         {videoReady ? (
           <>
             <CheckCircle2 size={13} className="avatar-ok" /> Talking video uses{" "}
-            <code>{capabilities.video.model}</code> via Gemini Omni.
+            <code>{capabilities.video.model}</code> via{" "}
+            {capabilities.video.provider === "fal" ? "fal.ai Ovi" : "Gemini"}.
           </>
         ) : (
           <>
             <AlertTriangle size={13} className="avatar-warn" /> Talking video needs{" "}
-            <code>GEMINI_API_KEY</code> with paid-tier access.
+            <code>GEMINI_API_KEY</code> or <code>FAL_KEY</code>.
           </>
         )}
         <br />
-        Gemini 3.1 Flash Image costs about $0.067 per 1K image; higher resolutions cost more. Video is billed per second of output — a 5-second
-        720p clip is about $0.35. Your API keys stay on the server and are never sent to the
-        browser.
+        Provider pricing varies by model and output length. Check the selected provider's pricing before generating. Your API keys stay on the server and are never sent to the browser.
       </section>
     </div>
   );
