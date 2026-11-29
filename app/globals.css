@@ -293,3 +293,25 @@
 .website-revise .field{margin:0}
 .website-provider-note{max-width:1100px}
 @media(max-width:650px){.website-revise{grid-template-columns:1fr}.website-revise .primary-button{justify-content:center}.website-preview-stage{padding:7px}.website-preview{height:560px}.website-preview.mobile{height:680px}}
+
+
+/* Creative studio launchpad */
+.studio-section-heading{margin-top:4px}
+.studio-launch-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px;margin:0 0 30px}
+.studio-launch-card{position:relative;display:flex;align-items:center;gap:12px;min-width:0;padding:16px;border:1px solid var(--line);border-radius:13px;background:linear-gradient(145deg,#151a2a,#0e111b);text-decoration:none;transition:border-color .22s ease,background .22s ease,transform .22s ease,box-shadow .22s ease}
+.studio-launch-card>svg{margin-left:auto;flex-shrink:0;color:#7f89a3;transition:transform .22s ease,color .22s ease}
+.studio-launch-card:hover{transform:translateY(-3px);border-color:#9c7bff66;background:linear-gradient(145deg,#1b1d32,#111522);box-shadow:0 14px 34px #0003}
+.studio-launch-card:hover>svg{transform:translate(2px,-2px);color:#c6b4ff}
+.studio-launch-icon{width:39px;height:39px;display:grid;place-items:center;flex-shrink:0;border-radius:11px}
+.voice-launch .studio-launch-icon{color:#b69cff;background:#9b7aff20}
+.avatar-launch .studio-launch-icon{color:#7dbbff;background:#569fff20}
+.website-launch .studio-launch-icon{color:#6bdde6;background:#4bd4e220}
+.studio-launch-copy{display:grid;gap:4px;min-width:0}
+.studio-launch-copy strong{font-size:11px}
+.studio-launch-copy small{font-size:9px;line-height:1.45;color:#828ba3}
+@media(max-width:900px){.studio-launch-grid{grid-template-columns:1fr}}
+@media(max-width:760px){.studio-launch-grid{gap:9px;margin-bottom:25px}.studio-launch-card{padding:13px}}
+
+.skip-link{position:fixed;top:10px;left:10px;z-index:100;padding:9px 13px;border-radius:8px;background:#a78bff;color:#100d1c;font-size:11px;font-weight:700;text-decoration:none;transform:translateY(-160%);transition:transform .18s ease}
+.skip-link:focus{transform:translateY(0)}
+#main-content:focus{outline:none}
