@@ -93,3 +93,66 @@ html {
     transition-duration: 0.01ms !important;
   }
 }
+
+
+/* Refined interaction layer: keep motion subtle, responsive and accessible. */
+@media (prefers-reduced-motion: no-preference) {
+  .topbar {
+    animation: studio-topbar-in 420ms ease-out both;
+  }
+
+  @keyframes studio-topbar-in {
+    from { opacity: 0; transform: translateY(-7px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .stat-card,
+  .tool-card,
+  .activity-card,
+  .quick-card {
+    will-change: transform;
+  }
+
+  .stats-grid .stat-card:nth-child(2) { animation-delay: 130ms; }
+  .stats-grid .stat-card:nth-child(3) { animation-delay: 170ms; }
+  .tools-grid .tool-card:nth-child(2) { animation-delay: 55ms; }
+  .tools-grid .tool-card:nth-child(3) { animation-delay: 100ms; }
+  .tools-grid .tool-card:nth-child(4) { animation-delay: 145ms; }
+
+  .primary-button {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .primary-button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(110deg, transparent 25%, rgba(255,255,255,.18) 48%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 650ms cubic-bezier(.2,.7,.2,1);
+  }
+
+  .primary-button:hover::after {
+    transform: translateX(120%);
+  }
+
+  .nav-item:focus-visible,
+  .tool-card:focus-visible,
+  .search-trigger:focus-visible {
+    outline: 2px solid #ad91ff;
+    outline-offset: 3px;
+  }
+}
+
+@media (hover: none) {
+  .stat-card:hover,
+  .activity-card:hover,
+  .quick-card:hover,
+  .tool-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}
