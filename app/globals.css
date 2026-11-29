@@ -324,3 +324,20 @@
 .integration-security strong{font-size:10px;color:#c4f0dc}
 .integration-security p{font-size:9px;color:#899e9a;line-height:1.7;margin:5px 0 0}
 @media(max-width:700px){.integration-grid{grid-template-columns:1fr}.integration-summary{align-items:flex-start;flex-wrap:wrap}.integration-summary-state{margin-left:50px}}
+
+
+/* Standalone AI chatbot workspace */
+.chatbot-agent-picker{border:1px solid var(--line);border-radius:12px;background:#10131e;padding:14px;margin:0 0 15px}
+.chatbot-agent-picker-label{display:flex;align-items:center;gap:8px;color:#c5cbe0;font-size:10px;font-weight:700;margin-bottom:10px}
+.chatbot-agent-picker-label svg{color:#ad95ff}
+.chatbot-agent-options{display:flex;gap:8px;overflow-x:auto;padding-bottom:3px}
+.chatbot-agent-option{display:flex;align-items:center;gap:7px;flex-shrink:0;border:1px solid var(--line);border-radius:8px;background:#0b0e18;padding:9px 11px;text-decoration:none;color:#a8b0c6;font-size:10px}
+.chatbot-agent-option>svg{color:#a98aff;flex-shrink:0}
+.chatbot-agent-option small{color:#737d96;font-size:8px}
+.chatbot-agent-option.selected{border-color:#9b7cff80;background:#8f70ff18;color:#f0ebff}
+.chatbot-active-agent{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap;padding:15px 2px;margin-bottom:10px}
+.chatbot-active-agent h2{font:600 17px var(--display);margin:6px 0 4px}
+.chatbot-active-agent p{font-size:10px;color:#858da5;margin:0;line-height:1.6}
+.chatbot-empty{display:flex;flex-direction:column;align-items:flex-start;gap:10px;padding:25px}
+.chatbot-empty h3{font:600 16px var(--display);margin:0}
+.chatbot-empty p{font-size:11px;line-height:1.7;color:#858da5;max-width:540px;margin:0 0 6px}
