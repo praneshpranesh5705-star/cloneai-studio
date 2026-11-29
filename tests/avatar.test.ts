@@ -111,7 +111,7 @@ test("no keys: image and video both report what is missing", async () => {
 
       const video = avatarVideoProvider();
       assert.equal(video.provider, null);
-      assert.deepEqual(video.missing, ["GEMINI_API_KEY"]);
+      assert.deepEqual(video.missing, ["GEMINI_API_KEY", "FAL_KEY"]);
     },
   );
 });

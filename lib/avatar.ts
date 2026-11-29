@@ -219,7 +219,7 @@ export function mapProviderError(
     lower.includes("prepay")
   ) {
     return {
-      message: `${label} has no available image-generation quota for this project. Gemini image generation requires an enabled paid API tier for this model. Check Google AI Studio → Usage & Billing, link billing or wait for the quota reset, then try again.`,
+      message: `${label} has no available API quota for this project. Check the provider's usage and billing page, add credits or update billing if needed, then wait for the quota reset before trying again.`,
       status: 402,
     };
   }
@@ -264,6 +264,8 @@ export function errorDetail(body: unknown): string {
     const errorRecord = error as Record<string, unknown>;
     const message = typeof errorRecord.message === "string" ? errorRecord.message : "";
     const status = typeof errorRecord.status === "string" ? errorRecord.status : "";
+    const code = typeof errorRecord.code === "string" ? errorRecord.code : "";
+    const type = typeof errorRecord.type === "string" ? errorRecord.type : "";
     const details = Array.isArray(errorRecord.details)
       ? errorRecord.details.map((item) => {
           if (!item || typeof item !== "object") return String(item);
@@ -274,7 +276,7 @@ export function errorDetail(body: unknown): string {
           return [detail["@type"], violations, JSON.stringify(detail)].filter(Boolean).join(" ");
         }).join(" ")
       : "";
-    return [message, status, details].filter(Boolean).join(" ");
+    return [message, status, code, type, details].filter(Boolean).join(" ");
   }
 
   const message = record.message;

@@ -1,0 +1,158 @@
+/* Cinematic motion layer inspired by the portfolio reference.
+   CSS-only by design: no new runtime dependencies and no changes to AI workflows. */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+:focus-visible {
+  outline: 2px solid #ad91ff;
+  outline-offset: 3px;
+}
+
+@keyframes studio-rise-in {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .content > .welcome-row,
+  .content > .demo-banner,
+  .content > .stats-grid,
+  .content > .section-heading,
+  .content > .tools-grid,
+  .content > .bottom-grid,
+  .content > .activity-card,
+  .content > .quick-card {
+    animation: studio-rise-in 560ms cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  }
+
+  .content > .demo-banner { animation-delay: 55ms; }
+  .content > .stats-grid { animation-delay: 90ms; }
+  .content > .section-heading { animation-delay: 130ms; }
+  .content > .tools-grid { animation-delay: 165ms; }
+  .content > .bottom-grid { animation-delay: 205ms; }
+
+  .stat-card,
+  .tool-card,
+  .activity-card,
+  .quick-card,
+  .primary-button,
+  .nav-item {
+    transition:
+      transform 220ms ease,
+      border-color 220ms ease,
+      box-shadow 220ms ease,
+      background-color 220ms ease;
+  }
+
+  .stat-card:hover,
+  .activity-card:hover,
+  .quick-card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(157, 126, 255, 0.34);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.16);
+  }
+
+  .tool-card:hover {
+    box-shadow: 0 14px 34px rgba(75, 52, 145, 0.18);
+  }
+
+  .primary-button:active,
+  .nav-item:active {
+    transform: translateY(1px) scale(0.99);
+  }
+
+  .brand-mark {
+    transition: transform 260ms ease, box-shadow 260ms ease;
+  }
+
+  .brand:hover .brand-mark {
+    transform: rotate(-7deg) scale(1.04);
+    box-shadow: 0 7px 28px rgba(128, 88, 255, 0.42);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+/* Refined interaction layer: keep motion subtle, responsive and accessible. */
+@media (prefers-reduced-motion: no-preference) {
+  .topbar {
+    animation: studio-topbar-in 420ms ease-out both;
+  }
+
+  @keyframes studio-topbar-in {
+    from { opacity: 0; transform: translateY(-7px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .stat-card,
+  .tool-card,
+  .activity-card,
+  .quick-card {
+    will-change: transform;
+  }
+
+  .stats-grid .stat-card:nth-child(2) { animation-delay: 130ms; }
+  .stats-grid .stat-card:nth-child(3) { animation-delay: 170ms; }
+  .tools-grid .tool-card:nth-child(2) { animation-delay: 55ms; }
+  .tools-grid .tool-card:nth-child(3) { animation-delay: 100ms; }
+  .tools-grid .tool-card:nth-child(4) { animation-delay: 145ms; }
+
+  .primary-button {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+  }
+
+  .primary-button::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(110deg, transparent 25%, rgba(255,255,255,.18) 48%, transparent 70%);
+    transform: translateX(-120%);
+    transition: transform 650ms cubic-bezier(.2,.7,.2,1);
+  }
+
+  .primary-button:hover::after {
+    transform: translateX(120%);
+  }
+
+  .nav-item:focus-visible,
+  .tool-card:focus-visible,
+  .search-trigger:focus-visible {
+    outline: 2px solid #ad91ff;
+    outline-offset: 3px;
+  }
+}
+
+@media (hover: none) {
+  .stat-card:hover,
+  .activity-card:hover,
+  .quick-card:hover,
+  .tool-card:hover {
+    transform: none;
+    box-shadow: none;
+  }
+}

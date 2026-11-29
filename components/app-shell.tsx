@@ -50,6 +50,7 @@ export default function AppShell({ user, children }: { user: ShellUser; children
 
   return (
     <div className="app-shell">
+      <a className="skip-link" href="#main-content">Skip to content</a>
       {open && <button className="sidebar-scrim" aria-label="Close menu" onClick={() => setOpen(false)} />}
 
       <aside className={`sidebar ${open ? "sidebar-open" : ""}`} aria-label="Main navigation">
@@ -106,7 +107,7 @@ export default function AppShell({ user, children }: { user: ShellUser; children
             <div className="top-avatar">{user.initial}</div>
           </div>
         </header>
-        <div className="content">{children}</div>
+        <main className="content" id="main-content" tabIndex={-1}>{children}</main>
       </section>
     </div>
   );
