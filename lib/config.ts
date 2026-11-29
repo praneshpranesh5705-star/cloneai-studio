@@ -4,7 +4,7 @@
  * That is what lets the app render a setup screen instead of a 500.
  */
 
-export type ProviderId = "demo" | "openai" | "openrouter" | "anthropic" | "gemini";
+export type ProviderId = "demo" | "openai" | "openrouter" | "anthropic" | "gemini" | "xai";
 
 export const PROVIDERS: Record<
   ProviderId,
@@ -39,6 +39,12 @@ export const PROVIDERS: Record<
     envKey: "GEMINI_API_KEY",
     defaultModel: "gemini-3.8-flash",
     docs: "https://aistudio.google.com/app/apikey",
+  },
+  xai: {
+    label: "Grok (xAI)",
+    envKey: "XAI_API_KEY",
+    defaultModel: "grok-4.7",
+    docs: "https://console.x.ai/",
   },
 };
 
