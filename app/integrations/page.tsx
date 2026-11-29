@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowUpRight, CheckCircle2, Circle, ExternalLink, Link2, ShieldCheck, Sparkles } from "lucide-react";
+import { CheckCircle2, Circle, ExternalLink, Link2, ShieldCheck } from "lucide-react";
 import AppShell from "@/components/app-shell";
 import { PageHeader } from "@/components/ui";
 import { getProfile } from "@/lib/data";
