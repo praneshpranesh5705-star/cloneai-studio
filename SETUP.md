@@ -45,7 +45,7 @@ Get one from any of these, then set it server-side — **no `NEXT_PUBLIC_` prefi
 | Google Gemini | `GEMINI_API_KEY` | <https://aistudio.google.com/app/apikey> |
 | fal.ai (talking-avatar video alternative) | `FAL_KEY` | <https://fal.ai/dashboard/keys> |
 
-The app detects whichever are present. To choose between several, set `AI_PROVIDER` to `openai`, `openrouter`, `anthropic` or `gemini`. For Avatar Studio, add `FAL_KEY` to enable fal.ai Ovi talking videos, then set `AVATAR_VIDEO_PROVIDER=fal` to select it. Gemini remains the default if both video providers are configured. Avatar images automatically retry with OpenAI if Gemini fails and `OPENAI_API_KEY` is configured.
+The app detects whichever are present. To choose a chat provider, set `AI_PROVIDER` to `openai`, `openrouter`, `anthropic` or `gemini`. Website Builder prefers Gemini when `GEMINI_API_KEY` is present; optionally set `WEBSITE_PROVIDER` and `WEBSITE_MODEL` to choose its provider and model independently. Voice Studio uses Gemini TTS model `gemini-3.8-flash-lite-tts` by default; optionally override it with `VOICE_MODEL`. For Avatar Studio, add `FAL_KEY` to enable fal.ai Ovi talking videos, then set `AVATAR_VIDEO_PROVIDER=fal` to select it. Gemini remains the default if both video providers are configured. Avatar images automatically retry with OpenAI if Gemini fails and `OPENAI_API_KEY` is configured.
 
 > **OpenAI needs credit.** A new account with no payment method returns `429 insufficient_quota` on every call, which looks like a broken app. Add a payment method under **Settings → Billing** first, and set a hard spend limit under **Limits**.
 
