@@ -42,6 +42,7 @@ export async function POST(request: Request) {
   }
 
   const apiKey = process.env.GEMINI_API_KEY?.trim();
+  const model = process.env.VOICE_MODEL?.trim() || "gemini-3.8-flash-lite-tts";
   if (!apiKey) {
     return NextResponse.json(
       { error: "Gemini is not connected. Add GEMINI_API_KEY in your Vercel project environment variables, then redeploy." },
@@ -72,7 +73,7 @@ export async function POST(request: Request) {
       : `Read the following text aloud naturally and clearly. Speak the text exactly as written:\n\n${text}`;
 
     const upstream = await fetch(
-      "https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash-lite-tts:generateContent",
+      `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent`,
       {
         method: "POST",
         headers: {
@@ -96,7 +97,7 @@ export async function POST(request: Request) {
 
     const payload = await upstream.json().catch(() => null) as {
       error?: { message?: string };
-      candidates?: Array<{ content?: { parts?: Array<{ inlineData?: { data?: string; mimeType?: string } }> } }>;
+      candidates?: Array<{ content?: { parts?: Array<{ inlineData?: { data?: string; mimeType?: string }; inline_data?: { data?: string; mime_type?: string } }> } }>;
     } | null;
 
     if (!upstream.ok) {
@@ -107,20 +108,28 @@ export async function POST(request: Request) {
       );
     }
 
-    const audioPart = payload?.candidates?.[0]?.content?.parts?.find((part) => part.inlineData?.data)?.inlineData;
-    if (!audioPart?.data) {
+    const audioPart = payload?.candidates?.[0]?.content?.parts?.find((part) => part.inlineData?.data || part.inline_data?.data);
+    const audioBase64 = audioPart?.inlineData?.data || audioPart?.inline_data?.data;
+    const audioMimeType = audioPart?.inlineData?.mimeType || audioPart?.inline_data?.mime_type || "audio/wav";
+    if (!audioBase64) {
       return NextResponse.json(
         { error: "Gemini did not return audio. Try a shorter script or another voice." },
         { status: 502 },
       );
     }
 
-    const pcm = Buffer.from(audioPart.data, "base64");
-    if (!pcm.length) {
+    const audio = Buffer.from(audioBase64, "base64");
+    if (!audio.length) {
       return NextResponse.json({ error: "Gemini returned an empty audio file." }, { status: 502 });
     }
 
-    const wav = pcmToWav(pcm);
+    // Gemini 3.8 TTS returns a complete WAV file by default. Do not wrap an
+    // existing RIFF/WAVE container in a second WAV header. Raw PCM responses
+    // are wrapped using the sample rate declared by the MIME type.
+    const isWav = audio.length >= 12 && audio.toString("ascii", 0, 4) === "RIFF" && audio.toString("ascii", 8, 12) === "WAVE";
+    const rateMatch = audioMimeType.match(/rate=(\\d+)/i);
+    const sampleRate = rateMatch ? Number(rateMatch[1]) : 24000;
+    const wav = isWav ? audio : pcmToWav(audio, sampleRate);
     return new Response(new Uint8Array(wav), {
       headers: {
         "Content-Type": "audio/wav",
