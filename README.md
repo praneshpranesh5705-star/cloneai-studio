@@ -22,7 +22,7 @@ This repository used to be a UI mockup: every nav button showed a "coming soon" 
 | Usage log (one row per model call) | ✅ Working |
 | Dashboard with live counts | ✅ Working |
 | Demo mode when no API key is set | ✅ Working |
-| Voice Studio text-to-speech | 🟡 Implemented — requires a funded OpenAI API account and `OPENAI_API_KEY` |
+| Voice Studio text-to-speech | 🟡 Implemented — uses Gemini TTS and requires `GEMINI_API_KEY` plus available model quota |
 | Website Builder — generate, preview, revise, save, publish | ✅ Working — needs any one model key |
 | Avatar Studio — avatar image | ✅ Gemini with automatic OpenAI fallback — needs `GEMINI_API_KEY` and optionally `OPENAI_API_KEY` |
 | Avatar Studio — talking video | 🟡 Gemini Omni or fal.ai Ovi — needs `GEMINI_API_KEY` or `FAL_KEY` |
@@ -63,6 +63,8 @@ The distinction matters: the integration is not a stub pretending to be an API c
 | OpenRouter | `OPENROUTER_API_KEY` | `openai/gpt-4o-mini` |
 | Anthropic | `ANTHROPIC_API_KEY` | `claude-haiku-4-5-20251001` |
 | Google Gemini | `GEMINI_API_KEY` | `gemini-3.8-flash` |
+
+Voice Studio uses `gemini-3.8-flash-lite-tts` by default. Override it with the server-only `VOICE_MODEL` variable if needed. Website Builder prefers Gemini when its key is present; set `WEBSITE_PROVIDER` to `openai`, `openrouter`, `anthropic` or `gemini` to override that choice, and optionally set `WEBSITE_MODEL`.
 
 Set `AI_PROVIDER` to force one when several keys are present.
 
