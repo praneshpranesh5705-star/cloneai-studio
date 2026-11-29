@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   AudioLines, Bot, Boxes, CircleHelp, Code2, Command, CreditCard, Cuboid,
-  FileText, Globe2, Image as ImageIcon, LayoutDashboard, Menu, MessageSquare,
+  FileText, Globe2, Image as ImageIcon, LayoutDashboard, Link2, Menu, MessageSquare,
   Settings2, Sparkles, Video, Workflow, X, Zap,
 } from "lucide-react";
 
@@ -29,6 +29,7 @@ const studioNav = [
 ];
 
 const manageNav = [
+  { label: "Integrations", href: "/integrations", icon: Link2 },
   { label: "Usage & Billing", href: "/usage", icon: CreditCard },
   { label: "Settings", href: "/settings", icon: Settings2 },
   { label: "Help & Support", href: "/help", icon: CircleHelp },
@@ -125,6 +126,7 @@ function titleFor(pathname: string): string {
   if (pathname.startsWith("/agents")) return "AI Agents";
   if (pathname.startsWith("/chat")) return "AI Chatbot";
   if (pathname.startsWith("/knowledge")) return "PDF Assistant";
+  if (pathname.startsWith("/integrations")) return "Integrations";
   if (pathname.startsWith("/usage")) return "Usage & Billing";
   if (pathname.startsWith("/settings")) return "Settings";
   if (pathname.startsWith("/help")) return "Help & Support";
