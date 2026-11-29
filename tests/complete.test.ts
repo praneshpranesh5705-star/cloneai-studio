@@ -146,16 +146,32 @@ test("studioProvider reports demo when no key is set", () => {
   }
 });
 
-test("studioProvider picks a configured provider", () => {
+test("studioProvider prefers Gemini when several keys are configured", () => {
   const saved = { ...process.env };
   for (const key of ["OPENAI_API_KEY", "OPENROUTER_API_KEY", "ANTHROPIC_API_KEY", "GEMINI_API_KEY"]) {
     delete process.env[key];
   }
-  process.env.ANTHROPIC_API_KEY = "test-key";
+  process.env.ANTHROPIC_API_KEY = "test-anthropic";
+  process.env.GEMINI_API_KEY = "test-gemini";
   try {
     const result = studioProvider();
-    assert.equal(result.provider, "anthropic");
-    assert.equal(result.model, "claude-haiku-4-5-20251001");
+    assert.equal(result.provider, "gemini");
+    assert.equal(result.model, "gemini-3.8-flash");
+  } finally {
+    process.env = saved;
+  }
+});
+
+
+test("studioProvider honours WEBSITE_PROVIDER over the Gemini default", () => {
+  const saved = { ...process.env };
+  for (const key of ["OPENAI_API_KEY", "OPENROUTER_API_KEY", "ANTHROPIC_API_KEY", "GEMINI_API_KEY"]) delete process.env[key];
+  delete process.env.AI_PROVIDER;
+  process.env.GEMINI_API_KEY = "test-gemini";
+  process.env.OPENAI_API_KEY = "test-openai";
+  process.env.WEBSITE_PROVIDER = "openai";
+  try {
+    assert.equal(studioProvider().provider, "openai");
   } finally {
     process.env = saved;
   }
