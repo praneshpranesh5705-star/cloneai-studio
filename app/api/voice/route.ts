@@ -127,7 +127,7 @@ export async function POST(request: Request) {
     // existing RIFF/WAVE container in a second WAV header. Raw PCM responses
     // are wrapped using the sample rate declared by the MIME type.
     const isWav = audio.length >= 12 && audio.toString("ascii", 0, 4) === "RIFF" && audio.toString("ascii", 8, 12) === "WAVE";
-    const rateMatch = audioMimeType.match(/rate=(\\d+)/i);
+    const rateMatch = audioMimeType.match(/rate=(\d+)/i);
     const sampleRate = rateMatch ? Number(rateMatch[1]) : 24000;
     const wav = isWav ? audio : pcmToWav(audio, sampleRate);
     return new Response(new Uint8Array(wav), {
