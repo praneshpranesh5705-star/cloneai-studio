@@ -1,6 +1,6 @@
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import { ArrowUpRight, Bot, Boxes, FileCode2, MessageSquare, Plus, Zap } from "lucide-react";
+import { ArrowUpRight, AudioLines, Bot, Boxes, FileCode2, Globe2, Image as ImageIcon, MessageSquare, Plus, Zap } from "lucide-react";
 import AppShell from "@/components/app-shell";
 import { DemoBanner, EmptyState, PageHeader } from "@/components/ui";
 import { getDashboardStats, getProfile } from "@/lib/data";
@@ -49,6 +49,27 @@ export default async function Home() {
           <div className="stat-value">{stats.usageThisMonth} <small>calls</small></div>
           <div className="stat-foot"><span className="muted">{PROVIDERS[provider].label}</span></div>
         </article>
+      </div>
+
+      <div className="section-heading studio-section-heading">
+        <div><h2>Creative studios</h2><p>Jump straight into your next creation</p></div>
+      </div>
+      <div className="studio-launch-grid">
+        <Link className="studio-launch-card voice-launch" href="/studios/voice">
+          <span className="studio-launch-icon"><AudioLines size={19} /></span>
+          <span className="studio-launch-copy"><strong>Voice Studio</strong><small>Create speech and voice experiences</small></span>
+          <ArrowUpRight size={16} />
+        </Link>
+        <Link className="studio-launch-card avatar-launch" href="/studios/avatar">
+          <span className="studio-launch-icon"><ImageIcon size={19} /></span>
+          <span className="studio-launch-copy"><strong>Avatar Studio</strong><small>Generate portraits and talking avatars</small></span>
+          <ArrowUpRight size={16} />
+        </Link>
+        <Link className="studio-launch-card website-launch" href="/studios/website">
+          <span className="studio-launch-icon"><Globe2 size={19} /></span>
+          <span className="studio-launch-copy"><strong>Website Builder</strong><small>Turn ideas into responsive websites</small></span>
+          <ArrowUpRight size={16} />
+        </Link>
       </div>
 
       <div className="section-heading">
