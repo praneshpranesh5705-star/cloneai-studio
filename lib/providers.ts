@@ -222,6 +222,8 @@ export function streamCompletion(req: StreamRequest): AsyncGenerator<StreamChunk
       return streamAnthropic(req, key);
     case "gemini":
       return streamGemini(req, key);
+    case "xai":
+      return streamOpenAICompatible(req, "https://api.x.ai/v1", key, "Grok (xAI)");
     default:
       return streamDemo(req);
   }
