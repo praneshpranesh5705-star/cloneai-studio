@@ -264,6 +264,8 @@ export function errorDetail(body: unknown): string {
     const errorRecord = error as Record<string, unknown>;
     const message = typeof errorRecord.message === "string" ? errorRecord.message : "";
     const status = typeof errorRecord.status === "string" ? errorRecord.status : "";
+    const code = typeof errorRecord.code === "string" ? errorRecord.code : "";
+    const type = typeof errorRecord.type === "string" ? errorRecord.type : "";
     const details = Array.isArray(errorRecord.details)
       ? errorRecord.details.map((item) => {
           if (!item || typeof item !== "object") return String(item);
@@ -274,7 +276,7 @@ export function errorDetail(body: unknown): string {
           return [detail["@type"], violations, JSON.stringify(detail)].filter(Boolean).join(" ");
         }).join(" ")
       : "";
-    return [message, status, details].filter(Boolean).join(" ");
+    return [message, status, code, type, details].filter(Boolean).join(" ");
   }
 
   const message = record.message;
