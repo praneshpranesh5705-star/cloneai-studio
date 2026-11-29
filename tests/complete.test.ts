@@ -136,6 +136,8 @@ test("studioProvider reports demo when no key is set", () => {
   for (const key of ["OPENAI_API_KEY", "OPENROUTER_API_KEY", "ANTHROPIC_API_KEY", "GEMINI_API_KEY"]) {
     delete process.env[key];
   }
+  delete process.env.AI_PROVIDER;
+  delete process.env.WEBSITE_PROVIDER;
   try {
     const result = studioProvider();
     assert.equal(result.provider, "demo");
@@ -151,6 +153,8 @@ test("studioProvider prefers Gemini when several keys are configured", () => {
   for (const key of ["OPENAI_API_KEY", "OPENROUTER_API_KEY", "ANTHROPIC_API_KEY", "GEMINI_API_KEY"]) {
     delete process.env[key];
   }
+  delete process.env.AI_PROVIDER;
+  delete process.env.WEBSITE_PROVIDER;
   process.env.ANTHROPIC_API_KEY = "test-anthropic";
   process.env.GEMINI_API_KEY = "test-gemini";
   try {
