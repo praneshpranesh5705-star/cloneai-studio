@@ -219,7 +219,7 @@ export function mapProviderError(
     lower.includes("prepay")
   ) {
     return {
-      message: `${label} has no available image-generation quota for this project. Gemini image generation requires an enabled paid API tier for this model. Check Google AI Studio → Usage & Billing, link billing or wait for the quota reset, then try again.`,
+      message: `${label} has no available API quota for this project. Check the provider's usage and billing page, add credits or update billing if needed, then wait for the quota reset before trying again.`,
       status: 402,
     };
   }
