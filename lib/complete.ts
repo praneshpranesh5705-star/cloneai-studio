@@ -87,9 +87,17 @@ export function studioProvider(): {
     (id) => id !== "demo" && providerKey(id),
   );
 
-  const preferred = process.env.AI_PROVIDER?.trim() as ProviderId | undefined;
+  // Studios can use a provider independently of chat. Prefer Gemini when its
+  // key is present unless WEBSITE_PROVIDER explicitly selects another model.
+  // This prevents an exhausted OpenAI key from being selected just because it
+  // appears first in the provider registry.
+  const websitePreferred = process.env.WEBSITE_PROVIDER?.trim() as ProviderId | undefined;
+  const chatPreferred = process.env.AI_PROVIDER?.trim() as ProviderId | undefined;
   const provider =
-    preferred && available.includes(preferred) ? preferred : available[0] ?? "demo";
+    (websitePreferred && available.includes(websitePreferred) ? websitePreferred : undefined) ??
+    (available.includes("gemini") ? "gemini" : undefined) ??
+    (chatPreferred && available.includes(chatPreferred) ? chatPreferred : undefined) ??
+    available[0] ?? "demo";
 
   // Studios can use a different model from chat — a page needs more output and
   // benefits from a stronger model than a short chat reply.
