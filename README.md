@@ -42,9 +42,9 @@ What that means precisely:
 
 | Question | Answer |
 |---|---|
-| Is there a real model integration? | Yes — four of them: OpenAI, OpenRouter, Anthropic, Gemini |
+| Is there a real model integration? | Yes — five of them: OpenAI, OpenRouter, Anthropic, Gemini and xAI (Grok) |
 | Do the adapters build correct requests? | Yes — verified against mock SSE servers speaking each vendor's exact wire format |
-| Does streaming parse correctly? | Yes — all four shapes tested, including Anthropic `ping` frames and OpenAI `[DONE]` |
+| Does streaming parse correctly? | Yes — all five provider paths tested, including Anthropic `ping` frames and OpenAI-compatible `[DONE]` |
 | Do vendor errors surface readably? | Yes — a 401 body becomes "Invalid API key provided." |
 | Has a live vendor ever answered? | **No.** No key was available in the build environment |
 | Is the public deployment answering with AI? | **No.** It has no key, so it serves demo replies and says so |
@@ -63,8 +63,9 @@ The distinction matters: the integration is not a stub pretending to be an API c
 | OpenRouter | `OPENROUTER_API_KEY` | `openai/gpt-4o-mini` |
 | Anthropic | `ANTHROPIC_API_KEY` | `claude-haiku-4-5-20251001` |
 | Google Gemini | `GEMINI_API_KEY` | `gemini-3.8-flash` |
+| xAI Grok | `XAI_API_KEY` | `grok-4.7` |
 
-Voice Studio uses `gemini-3.8-flash-lite-tts` by default. Override it with the server-only `VOICE_MODEL` variable if needed. Website Builder prefers Gemini when its key is present; set `WEBSITE_PROVIDER` to `openai`, `openrouter`, `anthropic` or `gemini` to override that choice, and optionally set `WEBSITE_MODEL`.
+Voice Studio uses `gemini-3.8-flash-lite-tts` by default. Override it with the server-only `VOICE_MODEL` variable if needed. Website Builder prefers Gemini when its key is present; set `WEBSITE_PROVIDER` to `openai`, `openrouter`, `anthropic`, `gemini` or `xai` to override that choice, and optionally set `WEBSITE_MODEL`.
 
 Set `AI_PROVIDER` to force one when several keys are present.
 
