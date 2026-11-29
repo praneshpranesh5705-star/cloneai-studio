@@ -86,7 +86,8 @@ globalThis.fetch = ((input: string | URL | Request, init?: RequestInit) => {
         .replace("https://api.openai.com", base)
         .replace("https://openrouter.ai", base)
         .replace("https://api.anthropic.com", base)
-        .replace("https://generativelanguage.googleapis.com", base);
+        .replace("https://generativelanguage.googleapis.com", base)
+        .replace("https://api.x.ai", base);
   return realFetch(rewritten, init);
 }) as typeof fetch;
 
@@ -134,6 +135,13 @@ test("gemini adapter parses candidates[].content.parts", async () => {
   process.env.GEMINI_API_KEY = "gm-test";
   const text = await collect(streamCompletion({ ...baseReq, provider: "gemini", model: "gemini-3.8-flash" }));
   assert.equal(text, "Hello from Gemini");
+});
+
+test("xAI Grok adapter streams through the OpenAI-compatible endpoint", async () => {
+  const { streamCompletion } = await loadProviders();
+  process.env.XAI_API_KEY = "xai-test";
+  const text = await collect(streamCompletion({ ...baseReq, provider: "xai", model: "grok-4.7" }));
+  assert.equal(text, "Hello from OpenAI");
 });
 
 test("missing key throws a message naming the env var", async () => {
