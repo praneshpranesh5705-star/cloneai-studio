@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowUp, BookOpen, Loader2, Sparkles, Square } from "lucide-react";
+import { ArrowUp, BookOpen, Loader2, Plus, Sparkles, Square } from "lucide-react";
 import type { ChatStreamEvent, Citation, Message } from "@/lib/types";
 
 type ChatMessage = {
