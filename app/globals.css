@@ -293,3 +293,21 @@
 .website-revise .field{margin:0}
 .website-provider-note{max-width:1100px}
 @media(max-width:650px){.website-revise{grid-template-columns:1fr}.website-revise .primary-button{justify-content:center}.website-preview-stage{padding:7px}.website-preview{height:560px}.website-preview.mobile{height:680px}}
+
+
+/* ChatGPT-style workspace */
+.chatgpt-page{max-width:900px;margin:0 auto;min-height:calc(100vh - 150px);display:flex;flex-direction:column}
+.chatgpt-heading{text-align:center;padding:clamp(36px,8vh,84px) 12px 24px}
+.chatgpt-kicker{display:inline-flex;align-items:center;gap:7px;color:#8d78d8;font-size:9px;font-weight:700;letter-spacing:1.5px;margin-bottom:15px}
+.chatgpt-heading h1,.chatgpt-welcome h1{font:600 clamp(27px,4vw,38px) var(--display);letter-spacing:-1.5px;margin:0;color:#f5f5f7}
+.chatgpt-heading p,.chatgpt-welcome p{font-size:12px;line-height:1.7;color:#8d929d;margin:10px 0 0}
+.chatgpt-new-chat{display:block;width:max-content;margin:14px auto 0;padding:7px 11px;border:1px solid #d8d8df;border-radius:8px;color:#555965;font-size:10px;text-decoration:none}
+.chatgpt-new-chat:hover{background:#f1f1f4}
+.chatgpt-page .demo-banner{max-width:760px;width:100%;margin:0 auto 14px}
+.chatgpt-page .chat-panel{max-width:760px;width:100%;margin:0 auto;flex:1;min-height:280px}
+.chatgpt-disclaimer{text-align:center;color:#9296a0;font-size:9px;padding:10px 0 0}
+.chatgpt-welcome{max-width:560px;min-height:65vh;margin:0 auto;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px}
+.chatgpt-mark{width:48px;height:48px;border-radius:16px;background:#ece9f7;color:#7962bd;display:grid;place-items:center;margin-bottom:20px}
+.chatgpt-welcome p{max-width:420px;margin-bottom:20px}
+.chatgpt-welcome .primary-button{background:#24252a;box-shadow:none}
+@media(max-width:700px){.chatgpt-heading{padding-top:35px}.chatgpt-heading h1{font-size:29px}.chatgpt-page{min-height:calc(100vh - 120px)}}
