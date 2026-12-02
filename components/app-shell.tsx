@@ -5,11 +5,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
   AudioLines, Bot, Boxes, CircleHelp, Command, CreditCard, Globe2,
-  Image as ImageIcon, LayoutDashboard, Menu, Settings2, Sparkles, X, Zap,
+  Image as ImageIcon, LayoutDashboard, Menu, MessageSquareText, Settings2, Sparkles, X, Zap,
 } from "lucide-react";
 
 const primaryNav = [
   { label: "Overview", href: "/", icon: LayoutDashboard },
+  { label: "Chat", href: "/chat", icon: MessageSquareText },
   { label: "AI Agents", href: "/agents", icon: Bot },
   { label: "Knowledge", href: "/knowledge", icon: Boxes },
 ];
